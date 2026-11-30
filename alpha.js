@@ -1,4 +1,3 @@
-
 /* Menu book engine. Mobile first. No framework. See README for the renderer plugin contract. */
 (()=>{
 const REN={};let teardown=null,gen=0;
