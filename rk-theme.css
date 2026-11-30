@@ -54,9 +54,9 @@ body{background:linear-gradient(#ffffff2e,#bfe8f726),url("data:image/jpeg;base64
 #vdcr{background:#0a1c26e0;border-radius:10px;padding:4px 10px;color:#bfe3f2}#vdcr a{color:#ffd9c2;text-decoration:underline}
 
 /* Photo patch: dish photos + credits, coming-soon placeholder */
-.pw{margin:0;width:86px;flex:none}
-.pw img{width:86px;height:86px;object-fit:cover;border-radius:10px;display:block}
-.pw figcaption{font-size:8px;line-height:1.25;color:#9a8a6a;margin-top:3px;font-family:system-ui,sans-serif}
+.pw{margin:0;width:112px;flex:none}
+.pw img{width:112px;height:112px;object-fit:cover;border-radius:10px;display:block}
+.pw figcaption{font-size:9px;line-height:1.25;color:#9a8a6a;margin-top:3px;font-family:system-ui,sans-serif}
 .pw figcaption a{color:#0e6e6e}
 .phcrd{display:block;font-size:10px;line-height:1.35;color:#9a8a6a;margin-top:6px;text-align:center;font-family:system-ui,sans-serif}
 .phcrd a{color:#0e6e6e}
@@ -64,6 +64,4 @@ body{background:linear-gradient(#ffffff2e,#bfe8f726),url("data:image/jpeg;base64
 .noimg{display:flex;align-items:center;justify-content:center;text-align:center}
 
 /* Mobile: show the beach photo instead of the night-waves video background */
-@media (max-width:700px){
- #bgv{display:none}
-}
+#bgv{display:none}
