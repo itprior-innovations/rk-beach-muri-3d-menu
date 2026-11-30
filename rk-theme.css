@@ -62,3 +62,8 @@ body{background:linear-gradient(#ffffff66,#bfe8f759),url("data:image/jpeg;base64
 .phcrd a{color:#0e6e6e}
 .noimg i{font-size:9px;color:#a8977a;font-style:normal;text-align:center;padding:4px;line-height:1.3;font-family:system-ui,sans-serif}
 .noimg{display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* Mobile: show the beach photo instead of the night-waves video background */
+@media (max-width:700px){
+ #bgv{display:none}
+}
