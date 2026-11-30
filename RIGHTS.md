@@ -2,7 +2,7 @@
 
 ## Engine scaffold
 
-The menu engine scaffold in `alpha.js` and `alpha.css` was supplied by ITPrior for project-specific use in this RK Beach prototype. This is not a wider open-source license or a transfer of unrelated or third-party rights. Alpha Hotel food photos and biryani assets are excluded.
+The menu engine scaffold in `alpha.js` and `alpha.css` was supplied by ITPrior. Sivendra confirmed project-specific permission on 22 November 2026 to reuse and modify ITPrior-owned engine code for RK Beach, superseding earlier pending-license wording. This is not a wider open-source license or a transfer of unrelated or third-party rights. Alpha Hotel food photos and biryani assets are excluded.
 
 ## Original concept work
 
@@ -10,11 +10,11 @@ The menu engine scaffold in `alpha.js` and `alpha.css` was supplied by ITPrior f
 
 The colorful shapes are illustrative reference cues. They do not establish a vendor's actual ingredients, allergens, dietary suitability, recipe or serving size. Vendor identity, real menu, prices and languages remain unconfirmed.
 
-## Publication scope
+## Specific publication approval
 
-This illustrative RK Beach prototype and its source are published on the project repository, https://github.com/itprior-innovations/rk-beach-muri-3d-menu , and its GitHub Pages prototype site. This document records factual provenance only; it does not assert or grant any approval, licence or right beyond that. Unrelated reuse, a blanket open-source licence, paid services, stock-asset reuse, or publication of private records, accounts or the separate private design-preview source are not covered.
+On 22 November 2026, the prototype's commissioning user approved publication of this illustrative RK Beach prototype and its source on the existing project repository, https://github.com/itprior-innovations/rk-beach-muri-3d-menu , and its GitHub Pages prototype site. This supersedes the earlier review-only restriction for that specific source/demo publication. It does not approve unrelated reuse, a blanket open-source license, paid services, stock-asset reuse, or publication of private records, accounts or the separate private design-preview source.
 
-This document does not invent a broader engine license or transfer ownership. Any new license terms, new audience or use outside this project needs the relevant rights holder's approval. No particular credit or license form beyond this factual provenance is asserted.
+The repository side accepted the bounded source and GitHub Pages publication under Sivendra's authority. This document does not invent a broader engine license or transfer ownership. Any new license terms, new audience or use outside this project needs the relevant rights holder's approval. No particular credit or license form beyond this factual provenance is asserted.
 
 ## Excluded dependencies and assets
 
