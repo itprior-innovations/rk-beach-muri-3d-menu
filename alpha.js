@@ -1,3 +1,4 @@
+
 /* Menu book engine. Mobile first. No framework. See README for the renderer plugin contract. */
 (()=>{
 const REN={};let teardown=null,gen=0;
@@ -47,7 +48,7 @@ async function mount(root,opts){
  function head(){document.documentElement.lang=L;document.documentElement.dir=RTL.includes(L)?'rtl':'ltr';$('#wm').textContent=(M.brand||M.name||'').toUpperCase();const tg=M.tagline;$('#spec').textContent=tg?(tg[L]||tg.en||''):tr('spec');$('#lc').textContent=(UI[L]&&UI[L].l)||L;$('#bl').onclick=langPick;$('#bp').onclick=picks;const e=$('#pc');e.textContent=PK.length||'';$('#bp').classList.toggle('on',!!PK.length)}
  function flt(){const f=$('#flt');f.innerHTML=`<div class="tabs">${courses.map(c=>`<button data-c="${c}" class="${c==cf?'on':''}">${tl(c)}</button>`).join('')}</div><div class="diet" ${M.items.some(i=>i.veg!=null)?'':'hidden'}>${[['all','all'],['veg','veg'],['nv','nonveg']].map(([k,l])=>`<button data-v="${k}" class="${k==vf?'on':''}">${k=='all'?'':`<span class="vg ${k=='nv'?'nv':''}"></span>`}${t(l)}</button>`).join('')}</div>`;
   f.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cf=b.dataset.c;pg=0;dir=0;render()});f.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vf=b.dataset.v;pg=0;dir=0;render()})}
- function row(x){const i=M.items[x];return `<div class="dish" data-x="${x}" tabindex="0" role="button" aria-label="${nm(i).replace(/<[^>]*>/g,'')}">${IMG(i)?`<img src="${IMG(i)}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<div class="dt"><b>${vgs(i)}${nm(i)}${has3d(i)?'<span class="t3">3D</span>':''}</b><small>${ds(i)}</small><em>${pr(i)}</em></div><button class="hb ${isPk(i)?'on':''}" data-h="${x}" aria-label="${t('pick')}">${ic.heart}</button></div>`}
+ function row(x){const i=M.items[x];return `<div class="dish" data-x="${x}" tabindex="0" role="button" aria-label="${nm(i).replace(/<[^>]*>/g,'')}">${IMG(i)?`<figure class="pw"><img src="${IMG(i)}" alt="" loading="lazy">${i.credit?`<figcaption>${i.credit}</figcaption>`:''}</figure>`:'<span class="noimg"><i>'+esc(t('phsoon'))+'</i></span>'}<div class="dt"><b>${vgs(i)}${nm(i)}${has3d(i)?'<span class="t3">3D</span>':''}</b><small>${ds(i)}</small><em>${pr(i)}</em></div><button class="hb ${isPk(i)?'on':''}" data-h="${x}" aria-label="${t('pick')}">${ic.heart}</button></div>`}
  function book(){const v=vis(),c=cols();let n=ps(),per=n*c,sc=false;if(v.length>per){sc=true;per=v.length;n=Math.ceil(v.length/c)}const pages=Math.max(1,Math.ceil(v.length/per));if(pg>=pages)pg=pages-1;if(pg<0)pg=0;
   const sl=v.slice(pg*per,pg*per+per),b=$('#book');
   const pageHtml=(arr,first)=>`<section class="page">${first?`<h1>${M.oneList?'Menu':tl(cf)}</h1>`:'<h1>&nbsp;</h1>'}${arr.map(row).join('')}</section>`;
@@ -67,7 +68,7 @@ async function mount(root,opts){
   const s=$('#dst');
   if(hasR(i)){const el=document.createElement('div');el.className='rend';s.append(el);try{inst=REN[i.renderer]({item:i,lang:L,rtl:RTL.includes(L),t:tr});inst.mount(el,{item:i,lang:L,rtl:RTL.includes(L),spin:true})}catch(e){closeInst();el.remove();const m=tr('r_unsupported');s.innerHTML=`<div class="emp" role="status">${esc(m==='r_unsupported'?'3D is not supported on this device.':m)}</div>`;const tn=d.querySelector('.trn');if(tn)tn.textContent=''}}
   else if(hasMV(i)){s.innerHTML=`<model-viewer src="${GLBURL}" alt="${nm(i)}" camera-controls auto-rotate auto-rotate-delay="600" rotation-per-second="22deg" environment-image="neutral" exposure="1.3" shadow-intensity="1.1" shadow-softness="1" camera-orbit="25deg 66deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 95deg auto" field-of-view="28deg"></model-viewer>`}
-  else if(IMG(i)){s.innerHTML=`<div class="ph"><img src="${IMG(i)}" alt="${nm(i)}"></div><span class="pend">${t('pending')}</span>`}
+  else if(IMG(i)){s.innerHTML=`<div class="ph"><img src="${IMG(i)}" alt="${nm(i)}">${i.credit?`<span class="phcrd">${i.credit}</span>`:''}</div>`}
   else{d.classList.add('nm');d.querySelector('.dinfo').insertAdjacentHTML('afterbegin',`<span class="pend2">${esc(t('pending'))}</span>`)}
   $('#bk').onclick=closeDet;d.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{SP[i.id]=b.dataset.sp;d.querySelectorAll('[data-sp]').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))})});$('#pk').onclick=()=>tog(i,$('#pk'));
   let sx=null;const step=dd=>{const v=vis();if(v.length<2)return;det=v[(v.indexOf(det)+dd+v.length)%v.length];detail()};
