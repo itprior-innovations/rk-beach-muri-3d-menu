@@ -20,13 +20,12 @@ header{color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 16px 8px}
 .page+.page{border-inline-start:1px solid var(--line);box-shadow:none}
 .page h1{font:700 23px var(--serif);color:var(--ink);letter-spacing:.01em;margin:2px 0 8px;position:relative;padding-bottom:10px}
 .page h1:after{content:"";display:block;width:38px;height:2.5px;border-radius:2px;background:var(--coral);margin:8px auto 0}
-.page+.page h1{color:transparent}
-.page+.page h1:after{display:none}
+.page+.page h1{display:none}
 .dish{gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .dish:last-child{border:0}
 .pw{margin:0;width:104px;flex:none}
 .pw img{width:104px;height:104px;object-fit:cover;border-radius:14px;display:block;background:var(--sand);box-shadow:0 6px 14px #12384a1c}
-.pw figcaption{font-size:9px;line-height:1.3;color:#8b8570;margin:4px 0 2px;font-family:system-ui,sans-serif}
+.pw figcaption{font-size:9px;line-height:1.25;color:#8b8570;margin:3px 0 0;font-family:system-ui,sans-serif}
 .pw figcaption a{color:#0e6e6e}
 .noimg{width:104px;height:104px;border-radius:14px;background:var(--sand);border:1.5px dashed #d9cba4;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:none}
 .noimg i{font:600 9.5px system-ui,sans-serif;color:#a3906c;font-style:normal;padding:6px;line-height:1.35}
@@ -75,12 +74,17 @@ header{color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 16px 8px}
 .spice small{color:var(--ink2)}
 #hint{background:#0e3a4cee}
 @media(min-width:900px){
-.page{padding:20px 24px 10px}
-.pw,.pw img{width:112px;height:112px}
-.pw img{border-radius:16px}
-.noimg{width:112px;height:112px;border-radius:16px}
-.dt b{font-size:17.5px}
-.dt small{font-size:13px}
+.page{padding:14px 24px 8px;display:flex;flex-direction:column;justify-content:space-evenly;overflow-y:auto}
+.page h1,.page .dish{flex:none}
+.page h1{margin:0 0 4px;padding-bottom:8px}
+.page h1:after{margin-top:6px}
+.page .dish{padding:8px 0}
+.pw{width:92px;height:auto}
+.pw img{width:92px;height:92px;border-radius:12px}
+.pw figcaption{font-size:8.5px;margin-top:2px;width:150px;max-width:34vw}
+.noimg{width:92px;height:92px;border-radius:12px}
+.dt b{font-size:17px}
+.dt small{font-size:12.5px}
 }
 @media(max-width:420px){
 .pw,.pw img{width:92px;height:92px}
